@@ -1,6 +1,6 @@
 const mongoose = require('mongoose');
 
-// 1. Схема характеристик (будет встроена в Product) - EMBEDDED
+// 1. Схема характеристик 
 const detailSchema = new mongoose.Schema({
     color: String,
     material: String,
@@ -23,8 +23,8 @@ const userSchema = new mongoose.Schema({
 // 4. Модель заказа - REFERENCE
 const orderSchema = new mongoose.Schema({
     orderDate: { type: Date, default: Date.now },
-    userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User' }, // Ссылка на пользователя
-    products: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Product' }] // Ссылки на товары
+    userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User' }, 
+    products: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Product' }] 
 });
 
 const User = mongoose.model('User', userSchema);
